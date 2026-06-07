@@ -125,22 +125,8 @@ VetCare.API
     └─> VetCare.DataAccess
 ```
 
-## Próximos Pasos
-
-1. **Definir Entidades**: Crear las clases de dominio en `VetCare.Domain`
-2. **Configurar DbContext**: Establecer la configuración de Entity Framework en `VetCare.DataAccess`
-3. **Implementar Repositorios**: Crear patrones de acceso a datos
-4. **Desarrollar Controladores**: Implementar endpoints REST en `VetCare.API`
-5. **Crear Componentes Angular**: Desarrollar la interfaz de usuario en el frontend
-
-## Contribuciones
-
-Este es un proyecto académico. Los cambios deben seguir las convenciones de código establecidas.
-
 ## Licencia
 
 Proyecto educativo - Uso académico solamente.
 
-## Contacto
 
-Para preguntas o sugerencias sobre el proyecto, contactar al equipo de desarrollo.
