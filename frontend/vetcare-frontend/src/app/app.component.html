@@ -1,0 +1,16 @@
+<div class="container">
+  <header class="app-header">
+    <a class="brand" routerLink="/">{{ title }}</a>
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/owners" routerLinkActive="active">Dueños</a>
+      <a routerLink="/pets" routerLinkActive="active">Mascotas</a>
+      <a routerLink="/veterinarians" routerLinkActive="active">Veterinarios</a>
+      <a routerLink="/appointments" routerLinkActive="active">Citas</a>
+      <a routerLink="/medical-records" routerLinkActive="active">Historias médicas</a>
+      <a routerLink="/services" routerLinkActive="active">Servicios</a>
+    </nav>
+  </header>
+
+  <router-outlet></router-outlet>
+</div>

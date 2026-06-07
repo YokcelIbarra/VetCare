@@ -1,0 +1,8 @@
+namespace VetCare.Application.DTOs.Services;
+
+public class UpdateServiceDto
+{
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+}

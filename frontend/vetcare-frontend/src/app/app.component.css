@@ -1,0 +1,46 @@
+.container {
+  min-height: 100vh;
+  background: #f7faf9;
+  color: #1f2933;
+}
+
+.app-header {
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #d8e2dc;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.brand {
+  color: #176b5d;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav a {
+  border-radius: 6px;
+  color: #334e4a;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: #e4f3ef;
+  color: #0f5c50;
+}
+
+router-outlet + * {
+  display: block;
+  padding: 24px;
+}
