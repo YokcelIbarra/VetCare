@@ -32,12 +32,12 @@ type AppointmentForm = CreateAppointment & { status: AppointmentStatus };
 
         <div class="form-grid">
           <label>
-            AppointmentDate
+            Fecha y hora
             <input type="datetime-local" name="appointmentDate" [(ngModel)]="form.appointmentDate" required />
           </label>
 
           <label>
-            PetId
+            Mascota
             <select name="petId" [(ngModel)]="form.petId" required>
               <option [ngValue]="0">Seleccione una mascota</option>
               <option *ngFor="let pet of pets" [ngValue]="pet.id">{{ pet.name }}</option>
@@ -45,7 +45,7 @@ type AppointmentForm = CreateAppointment & { status: AppointmentStatus };
           </label>
 
           <label>
-            VeterinarianId
+            Veterinario
             <select name="veterinarianId" [(ngModel)]="form.veterinarianId" required>
               <option [ngValue]="0">Seleccione un veterinario</option>
               <option *ngFor="let veterinarian of veterinarians" [ngValue]="veterinarian.id">
@@ -55,26 +55,26 @@ type AppointmentForm = CreateAppointment & { status: AppointmentStatus };
           </label>
 
           <label *ngIf="selectedAppointmentId">
-            Status
+            Estado
             <select name="status" [(ngModel)]="form.status" required>
               <option *ngFor="let status of statusOptions" [ngValue]="status.value">{{ status.label }}</option>
             </select>
           </label>
 
           <label class="full">
-            Reason
+            Motivo
             <input type="text" name="reason" [(ngModel)]="form.reason" required />
           </label>
 
           <label class="full">
-            Notes
+            Notas
             <textarea name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
           </label>
         </div>
 
         <div class="form-actions">
           <button type="submit" [disabled]="isSaving || appointmentForm.invalid || form.petId === 0 || form.veterinarianId === 0">
-            {{ selectedAppointmentId ? 'Guardar cambios' : 'Crear cita' }}
+            {{ selectedAppointmentId ? 'Actualizar cita' : 'Crear cita' }}
           </button>
           <button type="button" class="secondary" (click)="resetForm()" [disabled]="isSaving">Cancelar</button>
         </div>
@@ -137,7 +137,7 @@ type AppointmentForm = CreateAppointment & { status: AppointmentStatus };
               <td class="actions">
                 <button type="button" class="secondary" (click)="editAppointment(appointment)">Editar</button>
                 <button type="button" class="success-button" (click)="completeAppointment(appointment)">Completar</button>
-                <button type="button" class="warning" (click)="cancelAppointment(appointment)">Cancelar</button>
+                <button type="button" class="warning" (click)="cancelAppointment(appointment)">Cancelar cita</button>
                 <button type="button" class="danger" (click)="deleteAppointment(appointment)">Eliminar</button>
               </td>
             </tr>
@@ -196,9 +196,9 @@ export class AppointmentsComponent implements OnInit {
   errorMessage = '';
 
   readonly statusOptions = [
-    { value: AppointmentStatus.Scheduled, label: 'Scheduled' },
-    { value: AppointmentStatus.Completed, label: 'Completed' },
-    { value: AppointmentStatus.Cancelled, label: 'Cancelled' }
+    { value: AppointmentStatus.Scheduled, label: 'Programada' },
+    { value: AppointmentStatus.Completed, label: 'Completada' },
+    { value: AppointmentStatus.Cancelled, label: 'Cancelada' }
   ];
 
   form: AppointmentForm = this.createEmptyForm();
@@ -383,7 +383,7 @@ export class AppointmentsComponent implements OnInit {
   }
 
   getStatusLabel(status: AppointmentStatus): string {
-    return this.statusOptions.find(option => option.value === Number(status))?.label ?? 'Scheduled';
+    return this.statusOptions.find(option => option.value === Number(status))?.label ?? 'Programada';
   }
 
   private updateAppointment(id: number, data: UpdateAppointment): void {

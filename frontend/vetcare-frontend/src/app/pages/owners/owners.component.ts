@@ -26,7 +26,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
 
         <div class="form-grid">
           <label>
-            FirstName
+            Nombre
             <input
               type="text"
               name="firstName"
@@ -36,7 +36,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
           </label>
 
           <label>
-            LastName
+            Apellido
             <input
               type="text"
               name="lastName"
@@ -46,7 +46,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
           </label>
 
           <label>
-            Phone
+            Teléfono
             <input
               type="tel"
               name="phone"
@@ -56,7 +56,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
           </label>
 
           <label>
-            Email
+            Correo
             <input
               type="email"
               name="email"
@@ -66,7 +66,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
           </label>
 
           <label class="full">
-            Address
+            Dirección
             <input
               type="text"
               name="address"
@@ -78,7 +78,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
 
         <div class="form-actions">
           <button type="submit" [disabled]="isSaving || ownerForm.invalid">
-            {{ selectedOwnerId ? 'Guardar cambios' : 'Crear dueño' }}
+            {{ selectedOwnerId ? 'Actualizar dueño' : 'Crear dueño' }}
           </button>
           <button type="button" class="secondary" (click)="resetForm()" [disabled]="isSaving">
             Cancelar
@@ -102,7 +102,7 @@ import { CreateOwner, Owner, UpdateOwner } from '../../models/owner.model';
               <th>Id</th>
               <th>Nombre completo</th>
               <th>Teléfono</th>
-              <th>Email</th>
+              <th>Correo</th>
               <th>Dirección</th>
               <th>Acciones</th>
             </tr>

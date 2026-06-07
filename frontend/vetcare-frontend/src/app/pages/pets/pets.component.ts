@@ -28,12 +28,12 @@ import { CreatePet, Pet, PetType, UpdatePet } from '../../models/pet.model';
 
         <div class="form-grid">
           <label>
-            Name
+            Nombre
             <input type="text" name="name" [(ngModel)]="form.name" required />
           </label>
 
           <label>
-            PetType
+            Tipo de mascota
             <select name="petType" [(ngModel)]="form.petType" required>
               <option *ngFor="let option of petTypeOptions" [ngValue]="option.value">
                 {{ option.label }}
@@ -42,22 +42,22 @@ import { CreatePet, Pet, PetType, UpdatePet } from '../../models/pet.model';
           </label>
 
           <label>
-            Breed
+            Raza
             <input type="text" name="breed" [(ngModel)]="form.breed" required />
           </label>
 
           <label>
-            BirthDate
+            Fecha de nacimiento
             <input type="date" name="birthDate" [(ngModel)]="form.birthDate" required />
           </label>
 
           <label>
-            Weight
+            Peso
             <input type="number" name="weight" [(ngModel)]="form.weight" min="0.01" step="0.01" required />
           </label>
 
           <label>
-            OwnerId
+            Dueño
             <select name="ownerId" [(ngModel)]="form.ownerId" required>
               <option [ngValue]="0">Seleccione un dueño</option>
               <option *ngFor="let owner of owners" [ngValue]="owner.id">
@@ -69,7 +69,7 @@ import { CreatePet, Pet, PetType, UpdatePet } from '../../models/pet.model';
 
         <div class="form-actions">
           <button type="submit" [disabled]="isSaving || petForm.invalid || form.ownerId === 0">
-            {{ selectedPetId ? 'Guardar cambios' : 'Crear mascota' }}
+            {{ selectedPetId ? 'Actualizar mascota' : 'Crear mascota' }}
           </button>
           <button type="button" class="secondary" (click)="resetForm()" [disabled]="isSaving">
             Cancelar
@@ -103,7 +103,7 @@ import { CreatePet, Pet, PetType, UpdatePet } from '../../models/pet.model';
             <tr>
               <th>Id</th>
               <th>Nombre</th>
-              <th>Tipo</th>
+              <th>Tipo de mascota</th>
               <th>Raza</th>
               <th>Fecha de nacimiento</th>
               <th>Peso</th>
@@ -296,11 +296,11 @@ export class PetsComponent implements OnInit {
   errorMessage = '';
 
   readonly petTypeOptions = [
-    { value: PetType.Dog, label: 'Dog' },
-    { value: PetType.Cat, label: 'Cat' },
-    { value: PetType.Bird, label: 'Bird' },
-    { value: PetType.Rabbit, label: 'Rabbit' },
-    { value: PetType.Other, label: 'Other' }
+    { value: PetType.Dog, label: 'Perro' },
+    { value: PetType.Cat, label: 'Gato' },
+    { value: PetType.Bird, label: 'Ave' },
+    { value: PetType.Rabbit, label: 'Conejo' },
+    { value: PetType.Other, label: 'Otro' }
   ];
 
   form: CreatePet = this.createEmptyForm();
@@ -423,7 +423,7 @@ export class PetsComponent implements OnInit {
   }
 
   getPetTypeLabel(petType: PetType): string {
-    return this.petTypeOptions.find(option => option.value === Number(petType))?.label ?? 'Other';
+    return this.petTypeOptions.find(option => option.value === Number(petType))?.label ?? 'Otro';
   }
 
   getOwnerFullName(ownerId: number): string {

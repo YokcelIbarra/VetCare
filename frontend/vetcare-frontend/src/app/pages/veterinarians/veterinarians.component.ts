@@ -26,34 +26,34 @@ import { CreateVeterinarian, UpdateVeterinarian, Veterinarian } from '../../mode
 
         <div class="form-grid">
           <label>
-            FirstName
+            Nombre
             <input type="text" name="firstName" [(ngModel)]="form.firstName" required />
           </label>
 
           <label>
-            LastName
+            Apellido
             <input type="text" name="lastName" [(ngModel)]="form.lastName" required />
           </label>
 
           <label>
-            Specialty
+            Especialidad
             <input type="text" name="specialty" [(ngModel)]="form.specialty" required />
           </label>
 
           <label>
-            Phone
+            Teléfono
             <input type="tel" name="phone" [(ngModel)]="form.phone" required />
           </label>
 
           <label class="full">
-            Email
+            Correo
             <input type="email" name="email" [(ngModel)]="form.email" required />
           </label>
         </div>
 
         <div class="form-actions">
           <button type="submit" [disabled]="isSaving || veterinarianForm.invalid">
-            {{ selectedVeterinarianId ? 'Guardar cambios' : 'Crear veterinario' }}
+            {{ selectedVeterinarianId ? 'Actualizar veterinario' : 'Crear veterinario' }}
           </button>
           <button type="button" class="secondary" (click)="resetForm()" [disabled]="isSaving">
             Cancelar
@@ -78,7 +78,7 @@ import { CreateVeterinarian, UpdateVeterinarian, Veterinarian } from '../../mode
               <th>Nombre completo</th>
               <th>Especialidad</th>
               <th>Teléfono</th>
-              <th>Email</th>
+              <th>Correo</th>
               <th>Acciones</th>
             </tr>
           </thead>

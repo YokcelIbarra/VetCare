@@ -30,12 +30,12 @@ type MedicalRecordForm = CreateMedicalRecord;
 
         <div class="form-grid">
           <label>
-            RecordDate
+            Fecha
             <input type="date" name="recordDate" [(ngModel)]="form.recordDate" required />
           </label>
 
           <label>
-            PetId
+            Mascota
             <select name="petId" [(ngModel)]="form.petId" required>
               <option [ngValue]="0">Seleccione una mascota</option>
               <option *ngFor="let pet of pets" [ngValue]="pet.id">{{ pet.name }}</option>
@@ -43,24 +43,24 @@ type MedicalRecordForm = CreateMedicalRecord;
           </label>
 
           <label>
-            Diagnosis
+            Diagnóstico
             <input type="text" name="diagnosis" [(ngModel)]="form.diagnosis" required />
           </label>
 
           <label>
-            Treatment
+            Tratamiento
             <input type="text" name="treatment" [(ngModel)]="form.treatment" required />
           </label>
 
           <label class="full">
-            Observations
+            Observaciones
             <textarea name="observations" rows="3" [(ngModel)]="form.observations"></textarea>
           </label>
         </div>
 
         <div class="form-actions">
           <button type="submit" [disabled]="isSaving || recordForm.invalid || form.petId === 0">
-            {{ selectedRecordId ? 'Guardar cambios' : 'Crear historia' }}
+            {{ selectedRecordId ? 'Actualizar historia médica' : 'Crear historia médica' }}
           </button>
           <button type="button" class="secondary" (click)="resetForm()" [disabled]="isSaving">Cancelar</button>
         </div>
